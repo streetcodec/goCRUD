@@ -3,17 +3,17 @@ package main
 import (
 	"fmt"
 	"net/http"
-	"../internal/config"
+	"github.com/streetcodec/goCRUD/internal/config"
 )	
 
 func main() {
 	cfg := config.MustLoad()
-	fmt.Println(cfg)	
+	//fmt.Println(cfg)	
 
 
-	router := http.NewServerMux()
+	router := http.NewServeMux()
 
-	router.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("Hello World"))
 	})
 
@@ -22,6 +22,8 @@ func main() {
 		Addr: cfg.Addr,
 		Handler: router,
 	}
+	
+    fmt.Printf("Server started at %s", cfg.Addr)
 
 	err := server.ListenAndServe()
 
@@ -29,5 +31,5 @@ func main() {
 		fmt.Println(err)
 	}
 
-	fmt.Println("Server started on", cfg.Addr)
+	
 }
